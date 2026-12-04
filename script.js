@@ -1,4 +1,4 @@
-const countries = [
+const baseCountries = [
   { name: "Украина", flag: "🇺🇦", price: 350, stock: 16, popular: true },
   { name: "Казахстан", flag: "🇰🇿", price: 200, stock: 21, popular: true },
   { name: "Молдова", flag: "🇲🇩", price: 200, stock: 14, popular: false },
@@ -16,6 +16,23 @@ const countries = [
   { name: "Аргентина", flag: "🇦🇷", price: 120, stock: 12, popular: false }
 ];
 
+const overrides = JSON.parse(localStorage.getItem("ghostNumberOverrides") || "{}");
+const customCountries = JSON.parse(localStorage.getItem("ghostNumberCustom") || "[]");
+let countries = baseCountries.map((country) => ({
+  ...country,
+  price: Number(overrides[country.name] ?? country.price)
+}));
+customCountries.forEach((country) => {
+  if (!countries.some((item) => item.name === country.name)) {
+    countries.push({
+      ...country,
+      price: Number(overrides[country.name] ?? country.price),
+      stock: 10,
+      popular: false
+    });
+  }
+});
+
 const grid = document.getElementById("countryGrid");
 const searchInput = document.getElementById("searchInput");
 let activeFilter = "all";
@@ -23,7 +40,7 @@ let cart = [];
 
 function renderCountries() {
   const query = searchInput.value.trim().toLowerCase();
-  const filtered = countries.filter((country) => {
+  let filtered = countries.filter((country) => {
     const matchesSearch = country.name.toLowerCase().includes(query);
     const matchesFilter =
       activeFilter === "all" ||
@@ -31,6 +48,9 @@ function renderCountries() {
       (activeFilter === "low" && country.price <= 100);
     return matchesSearch && matchesFilter;
   });
+  const sortValue = document.getElementById("sortSelect").value;
+  if (sortValue === "cheap") filtered = [...filtered].sort((a, b) => a.price - b.price);
+  if (sortValue === "expensive") filtered = [...filtered].sort((a, b) => b.price - a.price);
 
   grid.innerHTML = filtered.length
     ? filtered.map((country) => `
@@ -79,6 +99,7 @@ grid.addEventListener("click", (event) => {
 });
 
 searchInput.addEventListener("input", renderCountries);
+document.getElementById("sortSelect").addEventListener("change", renderCountries);
 document.getElementById("filters").addEventListener("click", (event) => {
   const button = event.target.closest(".filter");
   if (!button) return;
@@ -122,6 +143,83 @@ function closeCart() {
 
 document.getElementById("themeButton").addEventListener("click", () => {
   document.body.classList.toggle("night");
+});
+
+const adminBackdrop = document.getElementById("adminBackdrop");
+const adminContent = document.getElementById("adminContent");
+
+function openAdmin() {
+  adminBackdrop.classList.add("open");
+  adminBackdrop.setAttribute("aria-hidden", "false");
+}
+function closeAdmin() {
+  adminBackdrop.classList.remove("open");
+  adminBackdrop.setAttribute("aria-hidden", "true");
+}
+document.getElementById("openAdmin").addEventListener("click", openAdmin);
+document.getElementById("closeAdmin").addEventListener("click", closeAdmin);
+adminBackdrop.addEventListener("click", (event) => {
+  if (event.target === adminBackdrop) closeAdmin();
+});
+document.getElementById("adminLogin").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const password = document.getElementById("adminPassword").value;
+  if (password !== "270530") {
+    document.getElementById("adminError").textContent = "Неверный пароль";
+    return;
+  }
+  document.getElementById("adminError").textContent = "";
+  event.currentTarget.hidden = true;
+  adminContent.hidden = false;
+  renderAdminCountries();
+});
+document.getElementById("adminAddCountry").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = document.getElementById("countryName").value.trim();
+  const flag = document.getElementById("countryFlag").value.trim() || "🌍";
+  const price = Number(document.getElementById("countryPrice").value);
+  if (!name || price < 1) return;
+
+  const savedCustom = JSON.parse(localStorage.getItem("ghostNumberCustom") || "[]");
+  const index = savedCustom.findIndex((item) => item.name === name);
+  if (index >= 0) savedCustom[index] = { name, flag, price };
+  else savedCustom.push({ name, flag, price });
+  localStorage.setItem("ghostNumberCustom", JSON.stringify(savedCustom));
+
+  if (!countries.some((item) => item.name === name)) {
+    countries.push({ name, flag, price, stock: 10, popular: false });
+  } else {
+    countries = countries.map((item) => item.name === name ? { ...item, flag, price } : item);
+  }
+  const savedOverrides = JSON.parse(localStorage.getItem("ghostNumberOverrides") || "{}");
+  savedOverrides[name] = price;
+  localStorage.setItem("ghostNumberOverrides", JSON.stringify(savedOverrides));
+  event.currentTarget.reset();
+  renderCountries();
+  renderAdminCountries();
+});
+
+function renderAdminCountries() {
+  const list = document.getElementById("adminCountryList");
+  list.innerHTML = countries.map((country) => `
+    <div class="admin-country">
+      <span class="admin-country-name">${country.flag} ${country.name}</span>
+      <input type="number" min="1" value="${country.price}" data-admin-price="${country.name}" aria-label="Цена ${country.name}" />
+      <button type="button" data-save-country="${country.name}">Сохранить</button>
+    </div>`).join("");
+}
+document.getElementById("adminCountryList").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-save-country]");
+  if (!button) return;
+  const name = button.dataset.saveCountry;
+  const input = document.querySelector(`[data-admin-price="${CSS.escape(name)}"]`);
+  const price = Number(input.value);
+  if (price < 1) return;
+  const savedOverrides = JSON.parse(localStorage.getItem("ghostNumberOverrides") || "{}");
+  savedOverrides[name] = price;
+  localStorage.setItem("ghostNumberOverrides", JSON.stringify(savedOverrides));
+  countries = countries.map((item) => item.name === name ? { ...item, price } : item);
+  renderCountries();
 });
 
 renderCountries();

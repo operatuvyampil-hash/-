@@ -94,6 +94,11 @@
             <button class="filter active" data-filter="all">Все номера</button>
             <button class="filter" data-filter="popular">Популярные</button>
             <button class="filter" data-filter="low">До 100 Stars</button>
+            <select id="sortSelect" class="sort-select" aria-label="Сортировка номеров">
+              <option value="default">По умолчанию</option>
+              <option value="cheap">Сначала дешёвые</option>
+              <option value="expensive">Сначала дорогие</option>
+            </select>
           </div>
 
           <div class="country-grid" id="countryGrid"></div>
@@ -138,7 +143,10 @@
           <span>Ghost<span>Number</span></span>
         </a>
         <p>© 2026 GhostNumber</p>
-        <a class="support" href="https://t.me/yearsis" target="_blank" rel="noopener">Менеджер: @yearsis</a>
+        <div class="footer-links">
+          <a class="support" href="https://t.me/yearsis" target="_blank" rel="noopener">Менеджер: @yearsis</a>
+          <button class="admin-link" id="openAdmin" type="button">Админ-панель</button>
+        </div>
       </div>
     </footer>
 
@@ -150,6 +158,38 @@
           <div><span>Итого</span><strong id="cartTotal">0 Stars</strong></div>
           <p class="stars-payment"><span>★</span> Оплата через Telegram Stars</p>
           <button class="checkout" id="checkoutButton" type="button">Заплатить</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="admin-backdrop" id="adminBackdrop" aria-hidden="true">
+      <aside class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <div class="cart-header">
+          <h2 id="adminTitle">Админ-панель</h2>
+          <button id="closeAdmin" type="button" aria-label="Закрыть">×</button>
+        </div>
+        <form id="adminLogin" class="admin-login">
+          <label>Пароль
+            <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Введите пароль" />
+          </label>
+          <p class="admin-error" id="adminError"></p>
+          <button class="checkout" type="submit">Войти</button>
+        </form>
+        <div id="adminContent" class="admin-content" hidden>
+          <form id="adminAddCountry" class="admin-add">
+            <label>Страна
+              <input id="countryName" type="text" placeholder="Например: Испания" required />
+            </label>
+            <label>Флаг
+              <input id="countryFlag" type="text" maxlength="8" placeholder="🇪🇸" />
+            </label>
+            <label>Цена, Stars
+              <input id="countryPrice" type="number" min="1" placeholder="150" required />
+            </label>
+            <button class="checkout" type="submit">Добавить страну</button>
+          </form>
+          <h3>Страны и стоимость</h3>
+          <div id="adminCountryList" class="admin-country-list"></div>
         </div>
       </aside>
     </div>
