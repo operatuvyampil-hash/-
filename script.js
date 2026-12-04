@@ -13,7 +13,8 @@ const baseCountries = [
   { name: "Филиппины", flag: "🇵🇭", price: 60, stock: 17, popular: false },
   { name: "Таиланд", flag: "🇹🇭", price: 100, stock: 15, popular: false },
   { name: "Бангладеш", flag: "🇧🇩", price: 60, stock: 22, popular: false },
-  { name: "Аргентина", flag: "🇦🇷", price: 120, stock: 12, popular: false }
+  { name: "Аргентина", flag: "🇦🇷", price: 120, stock: 12, popular: false },
+  { name: "Колумбия", flag: "🇨🇴", price: 30, stock: 20, popular: true }
 ];
 
 const overrides = JSON.parse(localStorage.getItem("ghostNumberOverrides") || "{}");
