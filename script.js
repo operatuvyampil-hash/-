@@ -1,12 +1,19 @@
 const countries = [
-  { name: "Россия", flag: "🇷🇺", price: 89, stock: 24, popular: true },
-  { name: "Украина", flag: "🇺🇦", price: 119, stock: 16, popular: true },
-  { name: "Казахстан", flag: "🇰🇿", price: 99, stock: 21, popular: true },
-  { name: "Беларусь", flag: "🇧🇾", price: 79, stock: 18, popular: false },
-  { name: "Польша", flag: "🇵🇱", price: 149, stock: 12, popular: true },
-  { name: "Германия", flag: "🇩🇪", price: 189, stock: 9, popular: false },
-  { name: "Франция", flag: "🇫🇷", price: 179, stock: 7, popular: false },
-  { name: "США", flag: "🇺🇸", price: 259, stock: 31, popular: true }
+  { name: "Украина", flag: "🇺🇦", price: 350, stock: 16, popular: true },
+  { name: "Казахстан", flag: "🇰🇿", price: 200, stock: 21, popular: true },
+  { name: "Молдова", flag: "🇲🇩", price: 200, stock: 14, popular: false },
+  { name: "Грузия", flag: "🇬🇪", price: 170, stock: 11, popular: false },
+  { name: "США", flag: "🇺🇸", price: 45, stock: 31, popular: true },
+  { name: "Великобритания", flag: "🇬🇧", price: 100, stock: 13, popular: true },
+  { name: "Австрия", flag: "🇦🇹", price: 150, stock: 9, popular: false },
+  { name: "Португалия", flag: "🇵🇹", price: 130, stock: 10, popular: false },
+  { name: "Эстония", flag: "🇪🇪", price: 200, stock: 8, popular: false },
+  { name: "Индия", flag: "🇮🇳", price: 40, stock: 28, popular: true },
+  { name: "Индонезия", flag: "🇮🇩", price: 75, stock: 19, popular: true },
+  { name: "Филиппины", flag: "🇵🇭", price: 60, stock: 17, popular: false },
+  { name: "Таиланд", flag: "🇹🇭", price: 100, stock: 15, popular: false },
+  { name: "Бангладеш", flag: "🇧🇩", price: 60, stock: 22, popular: false },
+  { name: "Аргентина", flag: "🇦🇷", price: 120, stock: 12, popular: false }
 ];
 
 const grid = document.getElementById("countryGrid");
@@ -65,10 +72,10 @@ grid.addEventListener("click", (event) => {
   const button = event.target.closest(".buy-button");
   if (!button) return;
   const country = countries.find((item) => item.name === button.dataset.country);
-  cart.push(country);
+  cart = [country];
   renderCart();
-  const message = `Привет! Я хочу купить 1 номер.\nСтрана: ${country.name}\nСтоимость: ${country.price} Telegram Stars`;
-  window.open(`https://t.me/yearsis?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  backdrop.classList.add("open");
+  backdrop.setAttribute("aria-hidden", "false");
 });
 
 searchInput.addEventListener("input", renderCountries);

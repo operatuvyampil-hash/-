@@ -170,7 +170,7 @@ footer { height: 90px; background: var(--bg); color: #fff; }
 
 .modal-backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(3,4,7,.55); backdrop-filter: blur(5px); opacity: 0; visibility: hidden; transition: .25s; }
 .modal-backdrop.open { opacity: 1; visibility: visible; }
-.cart-modal { position: absolute; right: 0; top: 0; height: 100%; width: min(420px, 100%); background: #fff; color: #17191d; padding: 28px; transform: translateX(100%); transition: transform .25s; display: flex; flex-direction: column; }
+.cart-modal { position: absolute; left: 0; top: 0; height: 100%; width: min(420px, 100%); background: #fff; color: #17191d; padding: 28px; transform: translateX(-100%); transition: transform .25s cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; box-shadow: 24px 0 70px rgba(0,0,0,.22); }
 .modal-backdrop.open .cart-modal { transform: translateX(0); }
 .cart-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eaebe7; padding-bottom: 18px; }
 .cart-header h2 { margin: 0; font-size: 24px; }
