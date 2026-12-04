@@ -33,8 +33,8 @@ function renderCountries() {
         <div class="country-info">
           <h3>${country.name}</h3>
           <div class="country-meta">
-            <div><small>от</small> <span class="price">${country.price} ₽</span></div>
-            <button class="buy-button" data-country="${country.name}" aria-label="Добавить ${country.name} в корзину">
+            <div><small>от</small> <span class="price">${country.price} Stars</span></div>
+            <button class="buy-button" data-country="${country.name}" aria-label="Купить номер для ${country.name}">
               <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </div>
@@ -53,12 +53,12 @@ function renderCart() {
       <div class="cart-item">
         <div class="flag">${item.flag}</div>
         <div><strong>${item.name}</strong><small>Номер для Telegram</small></div>
-        <div><strong>${item.price} ₽</strong></div>
+        <div><strong>${item.price} Stars</strong></div>
         <button class="remove-item" data-index="${index}" aria-label="Удалить">×</button>
       </div>`).join("");
   }
   document.getElementById("cartTotal").textContent =
-    `${cart.reduce((sum, item) => sum + item.price, 0)} ₽`;
+    `${cart.reduce((sum, item) => sum + item.price, 0)} Stars`;
 }
 
 grid.addEventListener("click", (event) => {
@@ -67,8 +67,8 @@ grid.addEventListener("click", (event) => {
   const country = countries.find((item) => item.name === button.dataset.country);
   cart.push(country);
   renderCart();
-  document.getElementById("modalBackdrop").classList.add("open");
-  document.getElementById("modalBackdrop").setAttribute("aria-hidden", "false");
+  const message = `Привет! Я хочу купить 1 номер.\nСтрана: ${country.name}\nСтоимость: ${country.price} Telegram Stars`;
+  window.open(`https://t.me/yearsis?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
 
 searchInput.addEventListener("input", renderCountries);
@@ -95,6 +95,18 @@ document.getElementById("cartItems").addEventListener("click", (event) => {
   if (!button) return;
   cart.splice(Number(button.dataset.index), 1);
   renderCart();
+});
+document.getElementById("checkoutButton").addEventListener("click", () => {
+  if (!cart.length) {
+    const message = "Привет! Я хочу купить виртуальный номер для Telegram.";
+    window.open(`https://t.me/yearsis?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    return;
+  }
+
+  const lines = cart.map((item) => `• ${item.name} — ${item.price} Telegram Stars`);
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  const message = `Привет! Я хочу купить ${cart.length} номер(а).\n${lines.join("\n")}\nИтого: ${total} Telegram Stars`;
+  window.open(`https://t.me/yearsis?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
 function closeCart() {
   backdrop.classList.remove("open");
