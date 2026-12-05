@@ -128,14 +128,14 @@ document.getElementById("cartItems").addEventListener("click", (event) => {
 document.getElementById("checkoutButton").addEventListener("click", () => {
   if (!cart.length) {
     const message = "Привет! Я хочу купить виртуальный номер для Telegram.";
-    window.open(`https://t.me/yearsis?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    window.open(`https://t.me/ghostmeneger?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     return;
   }
 
   const lines = cart.map((item) => `• ${item.name} — ${item.price} Telegram Stars`);
   const total = cart.reduce((sum, item) => sum + item.price, 0);
   const message = `Привет! Я хочу купить ${cart.length} номер(а).\n${lines.join("\n")}\nИтого: ${total} Telegram Stars`;
-  window.open(`https://t.me/yearsis?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  window.open(`https://t.me/ghostmeneger?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
 function closeCart() {
   backdrop.classList.remove("open");
