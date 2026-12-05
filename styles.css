@@ -62,6 +62,9 @@ a { color: inherit; text-decoration: none; }
 .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: #0b0d10; }
 .brand-mark svg { width: 23px; fill: currentColor; }
 .brand-mark svg circle { fill: var(--lime); }
+.brand-mark svg .santa-hat, .mini-brand svg .santa-hat { fill: #e84b4b; }
+.brand-mark svg .santa-trim, .brand-mark svg .santa-pom,
+.mini-brand svg .santa-trim, .mini-brand svg .santa-pom { fill: #fff; }
 .nav-links { display: flex; gap: 38px; height: 100%; align-items: center; margin-left: 70px; }
 .nav-links a { height: 100%; display: flex; align-items: center; color: #aeb0b8; font-size: 14px; font-weight: 600; position: relative; }
 .nav-links a.active, .nav-links a:hover { color: #fff; }
